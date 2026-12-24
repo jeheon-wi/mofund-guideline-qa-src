@@ -30,28 +30,34 @@ pages/p03.webp ~ p81.webp   ← 원문 보기용 쪽 이미지 (인쇄 쪽번호
 src/template.html           ← 화면·로직
 src/knowledge.js            ← 개정사항(REVISIONS), 주제별 답변, 근거 인용, FAQ, 보고표, 체크리스트, 공휴일
 data/guideline_pages.json   ← PDF에서 추출한 쪽별 원문 (p = 인쇄 쪽번호, pdf = PDF 쪽번호)
-build.mjs                   ← src + data → index.html
+src/gate.html               ← 비밀번호 로그인 화면 템플릿 (암호화 배포본의 껍데기)
+build.mjs                   ← src + data → index.html (--encrypt 시 public/index.html)
 ```
 
-## GitHub Pages로 공개하기
+## 배포 구조 (비밀번호 잠금)
 
-1. 이 폴더 전체를 저장소에 올립니다.
-2. 저장소 **Settings → Pages → Build and deployment**에서 Source를 `Deploy from a branch`, Branch를 `main` / `/ (root)`로 지정합니다.
-3. 1~2분 뒤 `https://<계정>.github.io/<저장소>/`에서 열립니다.
-
-> 무료 계정에서 Pages는 **공개(public) 저장소**에서만 동작합니다. 사내 전용으로 쓰려면 비공개 저장소에 두고 `index.html`을 내려받아 열면 됩니다(파일만으로 동작).
+- **이 저장소(mofund-guideline-qa-src, 비공개)**: 원본 소스. 평문 `index.html`은 로컬 확인용입니다.
+- **공개 저장소 [mofund-guideline-qa](https://github.com/jeheon-wi/mofund-guideline-qa)**: GitHub Pages 배포용. 암호화된 `index.html`(로그인 화면) + 가이드라인 PDF + `pages/` 쪽 이미지만 둡니다.
+- 접속: https://jeheon-wi.github.io/mofund-guideline-qa/ → **NP 관리데스크와 같은 비밀번호** 입력 시 열림 (AES-256-GCM, PBKDF2-SHA256 60만 회). 인증은 브라우저 탭 단위(sessionStorage, 최대 8시간)이며 하단 [잠금(로그아웃)]으로 해제.
+- 관리데스크 비밀번호가 바뀌면 `MFG_PASSWORD` 환경변수로 `node build.mjs --encrypt` 실행 → `public/index.html`을 공개 저장소에 다시 올립니다. 비밀번호는 파일·커밋에 넣지 않습니다.
+- 원문 쪽 이미지·PDF는 한국벤처투자 공개 자료라 암호화하지 않았습니다(파일 주소를 직접 알면 열림).
 
 ## 내용 수정·가이드라인 개정 시
 
 1. 문구·기한·근거 수정은 `src/knowledge.js`에서 합니다 (`INTENTS`, `FAQ`, `KEY_DEADLINES`, `REPORT_*`, `CHECKLISTS`).
    개정사항은 `REVISIONS`에 추가하고, 바뀐 항목에 개정 id(`chg` 또는 행 끝의 `'r-…'`)를 달면 화면에 노란색으로 표시됩니다.
 2. 가이드라인이 개정되면 새 PDF의 쪽별 텍스트로 `data/guideline_pages.json`을, 쪽 이미지로 `pages/pNN.webp`를 교체하고, PDF 파일명을 `KB_META.pdf`에 맞춥니다.
-3. `node build.mjs` 실행 → `index.html` 재생성 → 커밋.
+3. `node build.mjs` 실행 → `index.html` 재생성 → 이 저장소에 커밋.
+4. 배포: `node build.mjs --encrypt` (MFG_PASSWORD 필요) → `public/index.html`을 공개 저장소에 업로드.
 
 ## 보안 메모
 
 - AI 모드 API 키는 **사용자 브라우저의 localStorage에만** 저장되고 저장소에는 들어가지 않습니다. 키를 코드나 커밋에 넣지 마세요.
 - 질문 시 키와 가이드라인 원문은 선택한 AI 제공사로만 직접 전송됩니다.
+
+## 담당
+
+무단배포 및 복제를 금지합니다. 담당자 : 뉴패러다임인베스트먼트(주) 위제헌 과장(jhwi@npinvestment.co.kr)
 
 ## 출처
 
@@ -60,5 +66,6 @@ build.mjs                   ← src + data → index.html
 
 ## 변경 이력
 
+- 2026.12.24: 비밀번호 잠금(관리데스크 비밀번호) 적용, 하단 담당자·무단배포 금지 문구 추가, 원본 저장소 비공개 전환
 - 2026.12.24: 2026.12 개정판 반영 (쪽 이미지·원문 교체, FAQ 재배열, 개정사항 탭 및 개정 하이라이트 추가)
 - 2026.12.16: 최초 공개 (2025.12판 기준)
