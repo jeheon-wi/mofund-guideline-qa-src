@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <title>모태 자조합 사후관리 가이드 · Q&A</title>
 <meta name="description" content="한국벤처투자 벤처펀드 사후관리 가이드라인(2026.12 개정) 요약, 보고 기한 계산기, 근거 기반 질의응답 봇">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -197,6 +198,13 @@ details.txt .page{background:var(--soft);border-radius:8px;padding:12px;margin-t
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13.5px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
 .toast.on{opacity:1}
 footer{color:var(--sub);font-size:12.5px;text-align:center;padding:10px 0 30px}
+footer{padding-bottom:14px}
+body{display:flex;flex-direction:column;min-height:100vh}
+body>header,body>main,body>footer,body>.legalbar{width:100%}
+body>main{flex:1 0 auto}
+.legalbar{background:#18202f;color:#e8ecf3;text-align:center;font-size:13px;font-weight:600;line-height:1.6;padding:14px 16px;word-break:keep-all}
+.legalbar a{color:#fff}
+@media print{.legalbar{background:none;color:#000;border-top:1px solid #999}}
 </style>
 </head>
 <body>
@@ -330,7 +338,8 @@ footer{color:var(--sub);font-size:12.5px;text-align:center;padding:10px 0 30px}
     </div>
   </section>
 </main>
-<footer class="wrap">법령 → 규약 → 가이드라인 순으로 우선 적용 · 업무 참고용 요약입니다 · <a href="#" id="pdfLink" target="_blank" rel="noopener">가이드라인 PDF 원본</a></footer>
+<footer class="wrap">법령 → 규약 → 가이드라인 순으로 우선 적용 · 업무 참고용 요약입니다 · <a href="#" id="pdfLink" target="_blank" rel="noopener">가이드라인 PDF 원본</a> · <a href="#" id="lockBtn" title="이 브라우저 탭의 인증을 해제합니다">잠금(로그아웃)</a></footer>
+<div class="legalbar" role="contentinfo">무단배포 및 복제를 금지합니다. 담당자 : 뉴패러다임인베스트먼트(주) 위제헌 과장(<a href="mailto:jhwi@npinvestment.co.kr">jhwi@npinvestment.co.kr</a>)</div>
 
 <div class="drawer" id="drawer"><div class="pane"><div class="ph"><b id="dwTitle"></b><div style="display:flex;gap:6px"><button class="btn sm" id="dwPrev">◀</button><button class="btn sm" id="dwNext">▶</button><a class="btn sm" id="dwPdf" target="_blank" rel="noopener">PDF</a><button class="btn sm" id="dwClose">닫기</button></div></div><div class="pb"><div id="dwSec" class="muted" style="margin-bottom:8px"></div><div id="dwImg"></div><details class="txt"><summary>텍스트로 보기</summary><div id="dwBody"></div></details></div></div></div>
 <div class="toast" id="toast"></div>
@@ -870,6 +879,9 @@ $('#sampleQs').innerHTML = ['2026.12 개정에서 바뀐 점', '회수심의위�
 renderHome(); renderRev(); initCalc(); runCalc(); initCal(); renderCheck(); initSettings(); renderToc(''); welcome(); route();
 window.__MFG = { answerLocal, scoreIntents, SCN, addBiz, parseYmd, fmt, bm25, bigrams, expand };
 })();
+</script>
+<script>
+document.getElementById('lockBtn')?.addEventListener('click', e => { e.preventDefault(); try { sessionStorage.removeItem('mfg_gate_v1'); } catch (_) {} location.replace(location.pathname); });
 </script>
 </body>
 </html>
