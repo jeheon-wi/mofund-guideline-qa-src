@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모태 자조합 사후관리 가이드 · Q&A</title>
-<meta name="description" content="한국벤처투자 벤처펀드 사후관리 가이드라인(2025.12) 요약, 보고 기한 계산기, 근거 기반 질의응답 봇">
+<meta name="description" content="한국벤처투자 벤처펀드 사후관리 가이드라인(2026.12 개정) 요약, 보고 기한 계산기, 근거 기반 질의응답 봇">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -139,6 +139,37 @@ mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
 .cl input{margin-top:5px;width:17px;height:17px;accent-color:var(--pri)}
 .cl li.done span.tx{color:var(--sub);text-decoration:line-through}
 .prog{height:7px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 10px} .prog i{display:block;height:100%;background:var(--acc)}
+/* revisions (2026.12) */
+mark.rev{background:#fde68a;color:#7c2d12;padding:1px 6px;border-radius:5px;font-size:11.5px;font-weight:700;white-space:nowrap;margin-left:2px}
+@media(prefers-color-scheme:dark){mark.rev{background:#78350f;color:#fde68a}}
+.tag.rev{background:#fde68a;color:#7c2d12;border-color:#f59e0b}
+.dl-card.rev{border:2px solid #f59e0b;background:color-mix(in srgb,#f59e0b 8%,var(--panel))}
+.dl-card .memo{font-size:12px;color:#b45309;line-height:1.45}
+@media(prefers-color-scheme:dark){.dl-card .memo{color:#fbbf24}}
+tr.rev>td{background:color-mix(in srgb,#f59e0b 10%,var(--panel))}
+li.rev{background:color-mix(in srgb,#f59e0b 12%,transparent);border-radius:6px}
+.revbox{border:1px solid #f59e0b;border-left:5px solid #f59e0b;background:color-mix(in srgb,#f59e0b 9%,var(--panel));border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px}
+.revbox>b:first-child{color:#b45309}
+@media(prefers-color-scheme:dark){.revbox>b:first-child{color:#fbbf24}}
+.revbox ul{margin:6px 0 0;padding-left:18px}.revbox li{margin:3px 0}
+.revbox .bf{color:var(--sub);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--sub) 60%,transparent)}
+.revbox .af{font-weight:600}
+.rv-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel);margin-bottom:10px}
+.rv-card.big{border:2px solid #f59e0b}
+.rv-card h3{margin:4px 0 8px;font-size:15.5px}
+.rv-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:760px){.rv-cols{grid-template-columns:1fr}}
+.rv-cols>div{border-radius:9px;padding:9px 12px;font-size:13.5px;line-height:1.6}
+.rv-cols .b{background:var(--soft);color:var(--sub)}
+.rv-cols .a{background:color-mix(in srgb,#f59e0b 12%,var(--panel));border:1px solid color-mix(in srgb,#f59e0b 45%,transparent)}
+.rv-cols .k{display:block;font-size:11.5px;font-weight:700;margin-bottom:2px;color:var(--sub)}
+.rv-lv{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff}
+.lv-기한{background:#dc2626}.lv-신설{background:#ea580c}.lv-변경{background:#2563eb}.lv-삭제{background:#6b7280}.lv-정비{background:#94a3b8}
+.newdot{display:inline-block;font-size:10px;font-weight:800;background:#f59e0b;color:#fff;border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.toc a .rvn{font-size:11px;font-weight:700;color:#b45309;margin-left:4px}
+.st.rev .dot{background:#f59e0b!important;box-shadow:0 0 0 4px color-mix(in srgb,#f59e0b 25%,transparent)}
+.st.rev .n::after{content:' 개정';font-size:11px;color:#b45309;font-weight:800}
+.kpi.rev{outline:2px solid #f59e0b;outline-offset:-2px}
 /* doc */
 .doc{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px}
 @media(max-width:900px){.doc{grid-template-columns:1fr}}
@@ -177,6 +208,7 @@ footer{color:var(--sub);font-size:12.5px;text-align:center;padding:10px 0 30px}
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">한눈에 보기</a>
+      <a href="#rev" data-v="rev">개정사항<span class="newdot">26.12</span></a>
       <a href="#bot" data-v="bot">질의응답 봇</a>
       <a href="#calc" data-v="calc">기한 계산기</a>
       <a href="#cal" data-v="cal">연간 보고 캘린더</a>
@@ -190,6 +222,9 @@ footer{color:var(--sub);font-size:12.5px;text-align:center;padding:10px 0 30px}
 <main class="wrap">
   <!-- HOME -->
   <section class="view" id="v-home"></section>
+
+  <!-- REVISIONS -->
+  <section class="view" id="v-rev"></section>
 
   <!-- BOT -->
   <section class="view" id="v-bot">
@@ -291,7 +326,7 @@ footer{color:var(--sub);font-size:12.5px;text-align:center;padding:10px 0 30px}
     </div>
     <div class="card">
       <h2>이 페이지에 대해</h2>
-      <p class="muted" style="margin:0">출처: 한국벤처투자 「벤처펀드 사후관리 가이드라인」 2025.12 개정(안) 배포용. 본 페이지는 업무 참고용 요약이며 법령·규약·KVIC 안내가 우선합니다. 문의: <span id="contacts"></span></p>
+      <p class="muted" style="margin:0">출처: 한국벤처투자 「벤처펀드 사후관리 가이드라인」 2026.12 개정(안) 배포용 (2026.12.24 공지) 및 신구조문 대비표. 개정 내용은 <a href="#rev">개정사항 탭</a>에서 확인하세요. 본 페이지는 업무 참고용 요약이며 법령·규약·KVIC 안내가 우선합니다. 문의: <span id="contacts"></span></p>
     </div>
   </section>
 </main>
@@ -345,19 +380,20 @@ function holName(d){ return HOLI.has(ymd(d)) ? '공휴일' : (d.getDay() === 0 |
 const SCN = {
   tusim: { name: '투심위 개최 예정일', lbl: '투심위 개최일', rows: d => [
     ['투심위 개최 계획 통보 (VICS 1407/1401)', addBiz(d, -5), '개최일 5영업일 전', 4, 'biz', '이 날까지 심사보고서·준법사항 체크리스트(날인) 등록'],
-    ['(소셜·사회서비스) 민간 자문단 심의회 통보', null, '심의회 개최일 5영업일 전 (심의회 날짜 기준으로 별도 계산)', 25, 'note'],
-    ['투심위 결과보고 (의사록 날인본)', addBiz(d, 2), '종료 후 2영업일 이내 · 투자금 집행 전', 4, 'biz', '부결·취소도 보고'] ] },
+    ['(소셜·사회서비스) 민간 자문단 심의회 통보', null, '심의회 개최일 5영업일 전 (심의회 날짜 기준으로 별도 계산)', 30, 'note'],
+    ['투심위 결과보고 (의사록 날인본 + 투자의무 증빙서류)', addBiz(d, 2), '종료 후 2영업일 이내 · 투자금 집행 전', 4, 'biz', '부결·취소도 보고 · 26.12 개정: 투자의무 증빙서류 첨부'] ] },
   funding: { name: '투자금 자금집행일', lbl: '자금집행일', rows: d => [
     ['투자집행 사전보고 (전화·이메일)', addBiz(d, -1), '자금집행일 1영업일 전', 4, 'biz'],
-    ['기여율 등 투자약정사항 VICS 입력', new Date(d.getFullYear(), d.getMonth() + 1, 7), '자금집행일 ~ 다음달 7일', 4, 'cal', '입력 후 변경불가'],
+    ['기여율 등 투자약정사항 입력 (VICS 1407)', new Date(d.getFullYear(), d.getMonth() + 1, 7), '자금집행일 ~ 다음달 7일', 4, 'cal', '입력 후 변경불가'],
     ['월별 전자보고 반영 (VICS 1329)', new Date(d.getFullYear(), d.getMonth() + 1, 7), '해당 월 말일 + 7일', 6, 'cal'],
     ['실물인도 · 국내투자 (수탁은행)', addBiz(d, 15), '투자일로부터 15영업일', 5, 'biz'],
     ['실물인도 · 해외투자 (수탁은행)', addMonths(d, 1), '투자일로부터 1개월', 5, 'cal', '현지 법무법인 등의 투자사실 확인서'],
     ['다음 고용현황 보고 (VICS 1316)', (() => { const h = d.getMonth() < 6 ? new Date(d.getFullYear(), 5, 30) : new Date(d.getFullYear(), 11, 31); return addDays(h, 7); })(), '반기 말일 + 7일', 6, 'cal'],
-    ['투자금 사용처 실사 (1차)', addDays(addMonths(d, 12), -1), '투자 집행 후 1년 이내', 31, 'cal', '1년 시점 소진율 70% 미만이면 수시보고 후 재실사'],
-    ['투자금 재실사 (70% 미만 소진 시)', addDays(addMonths(d, 24), -1), '투자 집행 후 2년 이내', 31, 'cal'] ] },
+    ['투자금 사용처 실사 (1차)', addDays(addMonths(d, 12), -1), '투자 집행 후 1년 이내', 35, 'cal', '1년 시점 소진율 70% 미만이면 VICS 1411 수시보고 후 재실사 · 세부 집행내역 전부 보관'],
+    ['(문화·프로젝트 투자) 미정산 사유 보고 [26.12 신설]', addMonths(d, 12), '집행 1년 도래 시점부터 매년', 60, 'cal', 'VICS 1411에 정산 여부·미정산 사유·향후 계획 보고'],
+    ['투자금 재실사 (70% 미만 소진 시)', addDays(addMonths(d, 24), -1), '투자 집행 후 2년 이내', 35, 'cal'] ] },
   contract: { name: '투자계약 체결일', lbl: '계약 체결일', rows: d => [
-    ['투자계약서 제출 (VICS 1408, 원본 스캔 + 주요 투자조건)', addDays(d, 30), '체결일로부터 30일 이내 (규약 기간 우선)', 4, 'cal'] ] },
+    ['투자계약서 제출 (VICS 1408, 원본 스캔 + 투자계약서 점검 체크리스트 + 주요 투자조건)', addDays(d, 30), '체결일로부터 30일 이내 (규약 기간 우선)', 4, 'cal'] ] },
   gm: { name: '조합원총회 · 투자보고회 개최일', lbl: '총회 개최일', rows: d => [
     ['총회 개최 통보 (VICS 1402)', addBiz(d, -10), '규약상 통보기간 (통상 10영업일 전)', 5, 'biz', '공문, 의안, 의결서, 참석장, (필요시) 기간단축동의서'],
     ['총회 결과보고 (서명날인 의사록 원본)', addBiz(d, 2), '총회 종료 후 2영업일 이내', 5, 'biz'],
@@ -369,21 +405,23 @@ const SCN = {
     ['수시보고 (VICS 1403)', addBiz(d, 3), '사유발생일로부터 3영업일 이내', 6, 'biz', '절차 진행 중이어도 사전 보고'] ] },
   invperiod: { name: '투자기간 종료일', lbl: '투자기간 종료일', rows: d => [
     ['투자의무비율 달성 계획 보고', addMonths(d, -6), '투자기간 종료 6개월 전 (미달 조합)', 5, 'cal'],
-    ['투자기간 종료 후 의무투자 집행 여부 보고', addMonths(d, 1), '투자기간 종료 후 1개월 이내 (미달 조합)', 5, 'cal'] ] },
+    ['투자기간 종료 후 의무투자 집행 여부 보고', addMonths(d, 1), '투자기간 종료 후 1개월 이내 (미달 조합)', 5, 'cal'],
+    ['KVIC 투자기간 종료점검 [26.12 신설]', d, '투자기간 종료 후 (KVIC 특별조합원 참여 조합)', 9, 'cal', '투자기간 없이 납입기간만 있으면 투자 완료 후'] ] },
   formation: { name: '조합 결성일 (성립일)', lbl: '조합 성립일', rows: d => [
-    ['운용인력 변경 시 고율 삭감 구간 종료', addDays(addMonths(d, 12), -1), '결성 후 1년 이내 변경: 대표 20% / 핵심 10% 삭감', 14, 'cal'],
-    ['KVIC 중간점검 (문화계정·개투조합)', addMonths(d, 12), '결성 후 1년 경과 시', 8, 'cal'],
-    ['KVIC 중간점검 (일반)', addMonths(d, 24), '결성 후 2년 경과 시', 8, 'cal'] ] },
+    ['운용인력 변경 시 고율 삭감 구간 종료', addDays(addMonths(d, 12), -1), '결성 후 1년 이내 변경: 대표 20% / 핵심 10% 삭감', 16, 'cal'],
+    ['KVIC 중간점검 (문화계정·개투조합)', addMonths(d, 12), '결성 후 1년 경과 시', 9, 'cal'],
+    ['KVIC 중간점검 (일반)', addMonths(d, 24), '결성 후 2년 경과 시', 9, 'cal'] ] },
   dissolution: { name: '존속기간 만료일 (해산 D-Day)', lbl: '존속기간 만료일', rows: d => [
-    ['구주유통망 자율 등록 시작', addMonths(d, -12), '만기 12개월 전 ~ 6개월 전', 41, 'cal'],
-    ['구주유통망 의무 등록 시작', addDays(d, -180), 'D-180 (만기 6개월 전) ~ D+90', 37, 'cal', '규약에 구주유통망 이용이 명시된 조합'],
-    ['해산계획 수립·조합원 협의 완료', addDays(d, -30), '~ D-30', 37, 'cal'],
-    ['KVIC 해산실사 기간 시작', addDays(d, -30), 'D-30 ~ D-Day (특별조합원인 경우)', 37, 'cal'],
-    ['해산일 (존속기간 만료)', d, 'D-Day · 이후 해산총회 전 자산처분 불가', 62, 'cal'],
-    ['해산 회계감사 완료', addDays(d, 30), '해산일로부터 30일 이내 → 즉시 해산총회', 38, 'cal'],
-    ['구주유통망 의무 등록 종료', addDays(d, 90), 'D+90 (만기 후 3개월 이상 등록)', 37, 'cal'],
-    ['청산기한 (원칙)', addDays(d, 90), '청산기한 90일 원칙 · 연장은 총회 특별결의', 37, 'cal', '청산총회를 이 날 연다고 가정하면 평가법인 선정 임시총회는 60일 전까지'],
-    ['(GP 잔여자산 인수 시) 평가법인 선정 임시총회', addDays(d, 30), '청산총회 60일 전까지 (청산총회 = D+90 가정)', 38, 'cal'] ] }
+    ['구주유통망 자율 등록 시작', addMonths(d, -12), '만기 12개월 전 ~ 6개월 전', 45, 'cal'],
+    ['구주유통망 의무 등록 시작', addDays(d, -180), 'D-180 (만기 6개월 전) ~ D+90', 41, 'cal', '규약에 구주유통망 이용이 명시된 조합'],
+    ['해산계획 수립·조합원 협의 완료', addDays(d, -30), '~ D-30', 41, 'cal'],
+    ['KVIC 해산실사 기간 시작', addDays(d, -30), 'D-30 ~ D-Day (특별조합원인 경우)', 41, 'cal'],
+    ['해산일 (존속기간 만료)', d, 'D-Day · 이후 해산총회 전 자산처분 불가', 67, 'cal'],
+    ['해산 회계감사 완료', addDays(d, 30), '해산일로부터 30일 이내 → 즉시 해산총회', 42, 'cal'],
+    ['구주유통망 의무 등록 종료', addDays(d, 90), 'D+90 (만기 후 3개월 이상 등록)', 41, 'cal'],
+    ['청산기한 (원칙) [26.12 개정]', addMonths(d, 12), '청산기한 1년 원칙 (기존 90일) · 연장은 총회 특별결의', 41, 'cal', '기준규약 기준입니다. 개별 조합 규약의 청산기한을 먼저 확인하세요. 청산총회를 이 날 연다고 가정하면 평가법인 선정 임시총회는 60일 전까지'],
+    ['(GP 잔여자산 인수 시) 평가법인 선정 임시총회', addDays(addMonths(d, 12), -60), '청산총회 60일 전까지 (청산총회 = 청산기한 D+1년 가정) · 2개 이상 비교견적 권고', 42, 'cal'],
+    ['[26.12 신설] 미청산 시 잔여자산 회수계획 보고 임시총회', addMonths(addDays(d, 30), 60), '해산총회 후 5년 경과 시점 (해산총회 = D+30 가정)', 43, 'cal', '그때까지 청산되지 않은 경우 보고안건으로 구체적 회수계획 보고'] ] }
 };
 
 function renderRows(rows, d){
@@ -397,7 +435,7 @@ function renderRows(rows, d){
 }
 
 /* ===================== bot: knowledge index ===================== */
-const ALL_INT = INTENTS.map(x => ({ ...x, type: 'intent' })).concat(FAQ.map(f => ({ id: 'faq-' + f.n, type: 'faq', cat: 'FAQ ' + f.n, q: f.q, a: f.a, p: f.p, sec: f.sec, alt: [], keys: (typeof FAQ_KEYS !== 'undefined' && FAQ_KEYS[f.n]) || [] })));
+const ALL_INT = INTENTS.map(x => ({ ...x, type: 'intent' })).concat(FAQ.map(f => ({ id: 'faq-' + f.n, type: 'faq', cat: 'FAQ ' + f.n, q: f.q, a: f.a, p: f.p, sec: f.sec, rev: f.rev, alt: [], keys: (typeof FAQ_KEYS !== 'undefined' && FAQ_KEYS[f.n]) || [] })));
 const INT_BY_ID = new Map(ALL_INT.map(x => [x.id, x]));
 ALL_INT.forEach(x => { x._b = [x.q, ...(x.alt || [])].map(bset); x._k = (x.keys || []).map(norm).filter(Boolean); x._all = bset([x.q, ...(x.alt || []), x.sum || '', x.a || ''].join(' ')); });
 
@@ -447,14 +485,16 @@ function renderIntent(x, q, extras){
   const words = qWords(q).concat(x.keys || []);
   let h = `<div class="ans"><h4><span class="tag pri">${esc(x.cat)}</span>${esc(x.q)}</h4>`;
   if (x.type === 'faq') {
-    h += `<div class="concl">${esc(x.a)}</div><div class="lbl">근거</div><blockquote>가이드라인 FAQ ${x.id.slice(4)}번 (${esc(x.sec)}) ${pl(x.p)}<br><span class="muted">Q. ${esc(x.q)}</span></blockquote>`;
+    h += `<div class="concl">${esc(x.a)}</div>${x.rev ? revList([REV_BY_ID.get(x.rev)], '2026.12 개정') : ''}<div class="lbl">근거</div><blockquote>가이드라인 FAQ ${x.id.slice(4)}번 (${esc(x.sec)}) ${pl(x.p)}<br><span class="muted">Q. ${esc(x.q)}</span></blockquote>`;
   } else {
     h += `<div class="concl">${x.sum}</div>`;
     if (extras.calc) h += extras.calc;
+    if (x.id !== 'revision') h += revList(REVISIONS.filter(r => r.intents.includes(x.id)), '2026.12 개정 반영');
+    if (x.warn) h += `<div class="callout" style="margin-top:8px"><div>⚠️</div><div>${x.warn}</div></div>`;
     if (x.dl && x.dl.length) h += `<div class="lbl">기한 · 보고 방법</div><div class="tbl-wrap"><table class="t"><thead><tr><th>항목</th><th>기한</th><th>방법/VICS</th><th>첨부</th></tr></thead><tbody>${x.dl.map(r => `<tr><td>${esc(r[0])}</td><td class="when">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`;
     if (x.body && x.body.length) h += `<div class="lbl">업무 포인트</div><ul>${x.body.map(b => `<li>${b.replace(/\(p\.(\d+)(~\d+)?\)/g, (m0, a) => pl(+a))}</li>`).join('')}</ul>`;
     if (x.showVics) h += `<div class="lbl">VICS 메뉴</div><div class="tbl-wrap"><table class="t"><tbody>${VICS_MENUS.map(v => `<tr><td><b>${v[0]}</b></td><td>${esc(v[1])}</td><td>${pl(v[2])}</td></tr>`).join('')}</tbody></table></div>`;
-    if (x.refs && x.refs.length) h += `<div class="lbl">근거 (원문 인용)</div>${x.refs.map(r => `<blockquote>${highlight(r.t, words)} ${pl(r.p)}</blockquote>`).join('')}`;
+    if (x.refs && x.refs.length) h += `<div class="lbl">근거 (원문 인용)</div>${x.refs.map(r => `<blockquote>${r.rev ? '<span class="tag rev">개정 문구</span> ' : ''}${highlight(r.t, words)} ${pl(r.p)}</blockquote>`).join('')}`;
     if (x.calc && !extras.calc) h += `<div style="margin-top:8px"><button class="btn sm" data-go-calc="${x.calc}">기한 계산기에서 날짜로 계산하기 →</button></div>`;
   }
   const rel = [...new Set([...(x.rel || []), ...(extras.also || [])])].filter(id => id !== x.id && INT_BY_ID.has(id)).slice(0, 5);
@@ -491,12 +531,16 @@ function answerLocal(q){
 function docContext(){ return PAGES.map(p => `[p.${p.p}] (${secOf(p.p)})\n${p.text}`).join('\n\n'); }
 const SYS = `당신은 한국벤처투자(KVIC) 모태펀드 자조합(자펀드)을 운용하는 업무집행조합원(GP) 실무자를 돕는 "사후관리 가이드라인 업무 도우미"입니다.
 규칙:
-1) 아래 제공되는 「한국벤처투자 벤처펀드 사후관리 가이드라인(2025.12)」 원문만 근거로 답합니다. 원문에 없는 내용은 추측하지 말고 "가이드라인에 명시되어 있지 않음"이라고 밝힌 뒤 규약 확인 또는 KVIC 사후관리 담당자 협의를 권합니다.
+1) 아래 제공되는 「한국벤처투자 벤처펀드 사후관리 가이드라인(2026.12 개정)」 원문만 근거로 답합니다. 원문에 없는 내용은 추측하지 말고 "가이드라인에 명시되어 있지 않음"이라고 밝힌 뒤 규약 확인 또는 KVIC 사후관리 담당자 협의를 권합니다.
 2) 모든 핵심 주장 뒤에 근거 쪽수를 (p.N) 형식으로 붙입니다. N은 원문 블록의 [p.N] 번호입니다.
 3) 답변 구조: **결론** (1~2문장) → **해야 할 일과 기한** (기한, VICS 메뉴 번호, 첨부서류를 표나 목록으로) → **근거** (원문 핵심 문장을 짧게 인용 + 쪽수) → **유의사항** (규약 우선, 예외).
 4) 기한은 "영업일"과 "일(달력일)"을 정확히 구분합니다. 사용자가 날짜를 주면 구체적 날짜를 계산하되, 공휴일 반영 여부는 사용자가 확인하도록 안내합니다.
 5) 법령 → 규약 → 가이드라인 순으로 우선함을 필요할 때 상기시킵니다.
-6) 한국어로, 간결하고 실무적으로 답합니다.`;
+6) 한국어로, 간결하고 실무적으로 답합니다.
+7) 2026.12 개정으로 바뀐 내용이면 "(26.12 개정)"이라고 표시하고 개정 전 내용과 함께 짧게 설명합니다.
+
+[2026.12 개정 요약 (개정 전 → 개정 후)]
+` + REVISIONS.map(r => `- ${r.title}: ${r.before} → ${r.after} (p.${r.p})`).join('\n');
 async function answerAI(q, hist){
   const prov = LS.get('prov', 'anthropic'), key = LS.get('key', ''), model = LS.get('model', '') || (prov === 'anthropic' ? 'claude-sonnet-4-5' : 'gpt-4.1');
   if (!key) return `<div class="ans"><div class="concl">AI 모드를 쓰려면 <a href="#settings">설정</a>에서 API 키를 입력하세요. 키는 이 브라우저에만 저장됩니다. 지금은 가이드 봇 답변을 보여드립니다.</div></div>` + answerLocal(q);
@@ -536,49 +580,93 @@ async function ask(q){
   try { $('.bubble', m).innerHTML = await answerAI(q, HIST); } catch (e) { $('.bubble', m).innerHTML = `<div class="ans"><div class="concl">AI 호출 실패: ${esc(e.message)}. 키·모델명을 확인하세요. 아래는 가이드 봇 답변입니다.</div></div>` + answerLocal(q); }
 }
 function welcome(){
-  addMsg('b', `<div class="ans"><h4>안녕하세요. 사후관리 가이드라인 업무 도우미입니다.</h4>투심위·투자집행·월/반기 보고·수시보고·운용인력 변경·해산청산까지, 질문하시면 <b>결론 → 기한/VICS → 원문 근거(쪽수)</b> 순으로 답해 드립니다. 날짜를 함께 적으면 기한도 계산합니다.<div class="chips" style="margin-top:10px">${['투심위가 1월 12일이면 통보 기한은?', '수시보고 대상이 뭐야?', '대표펀드매니저 퇴사하면 관리보수 삭감은?', '투자금 실사는 언제까지?', '만기 앞두고 해산 일정 알려줘'].map(s => `<span class="chip" data-ask="${esc(s)}">${esc(s)}</span>`).join('')}</div></div>`);
+  addMsg('b', `<div class="ans"><h4>안녕하세요. 사후관리 가이드라인 업무 도우미입니다.</h4>투심위·투자집행·월/반기 보고·수시보고·운용인력 변경·해산청산까지, 질문하시면 <b>결론 → 기한/VICS → 원문 근거(쪽수)</b> 순으로 답해 드립니다. 날짜를 함께 적으면 기한도 계산합니다.<div class="chips" style="margin-top:10px">${['이번 개정에서 바뀐 점은?', '투심위가 1월 12일이면 통보 기한은?', '수시보고 대상이 뭐야?', '대표펀드매니저 퇴사하면 관리보수 삭감은?', '투자금 실사는 언제까지?', '만기 앞두고 해산 일정 알려줘'].map(s => `<span class="chip" data-ask="${esc(s)}">${esc(s)}</span>`).join('')}</div></div>`);
 }
 
 /* ============================== HOME ============================== */
 const SEC_SUM = {
   'II-1': ['투자 진행단계별(투심위·집행·계약·실물·출자·총회), 정기(월/반기), 수시보고 항목과 기한', ['tusim_notice', 'funding', 'monthly', 'adhoc']],
   'II-2': ['매월 수탁은행 조합재산현황과 GP 장부 대사 → 매월 7일까지 일치 자료 전송', ['monthly']],
-  'II-3': ['KVIC 특별조합원: 결성 2년(문화·개투 1년) 중간점검, 해산 1개월 전 해산실사', ['inspection']],
+  'II-3': ['KVIC 특별조합원: 결성 2년(문화·개투 1년) 중간점검, 투자기간 종료점검(신설), 해산 1개월 전 해산실사, 주요 지적사례', ['inspection']],
   'III-1': ['사전실사(DD) 비용: 상정+편입 100% / 상정·미편입 50% / 미상정 불인정, 총액 약정액 1% 한도', ['dd_cost']],
-  'III-2': ['GP 수수료 관리보수 조정, 산정오류 환입(이자 포함), 손상 후 회수 시 소급 지급', ['fee_offset', 'fee_refund', 'fee_retro']],
-  'III-3': ['핵심운용인력 변경은 총회 결의, 결성 1년 내 대표 20%·핵심 10% 삭감, 이후 누적 1회 초과 시 삭감', ['personnel', 'fee_cut']],
-  'III-4': ['고용창출·신주보통주·초기창업·지방·장애인기업 투자 실적에 따른 추가성과보수', ['incentive']],
-  'IV-1': ['투자금지업종, 창업/벤처/혁신형 여부, 체납·법령위반 확인, 특수관계자 거래 제한', ['pre_check', 'related_party']],
-  'IV-2': ['투심위 구성·통보·결과보고, 조건변경 시 재투심, 복수계정·후행투자 이해상충, 의무투자 증빙', ['tusim_notice', 'tusim_result', 'tusim_change', 'follow_on']],
-  'IV-3': ['소셜임팩트·사회서비스 주목적 판단용 민간 자문단 심의회 운영 기준', ['social']],
-  'IV-4': ['투심 조건과 동일한 계약, 사용용도·대상거래·제재 명시, 이면계약·연대책임 금지, 30일 내 제출', ['contract_terms', 'contract_submit']],
-  'IV-5': ['특수관계인 자금거래 확인, 부실기업 즉시 수시보고, 복수계정 동일 조건 매각, 고용현황·SIMS', ['post_mgmt', 'sims', 'employment']],
-  'IV-6': ['집행 후 1년 내 회계법인 투자금 실사, 70% 미만 소진 시 수시보고·2년 내 재실사', ['fund_audit']],
-  'IV-7': ['VICS 1404 반기 Valuation, 3월말·8월말 보고, 평가 Hierarchy, 전액감액 1,000원', ['valuation']],
-  'V-1': ['회계감사인 요건(CPA 20인·매출 30억), 체크리스트, 최대 감사보수', ['auditor']],
-  'V-2': ['D-Day 기준 해산·청산 일정, 잔여자산 GP 인수 3요건, 추가배분, 구주유통망', ['dissolution', 'residual', 'secondary']],
-  'V-3': ['권리·의무 부여 지분 양수도 승계, 모태지분 콜옵션 배분·한도·가격', ['call_option']],
+  'III-2': ['GP 수수료 관리보수 조정(공동투자 수수료 전액), 산정오류 환입(이자 기준 구체화), 손상·주식교환 후 회수 시 소급', ['fee_offset', 'fee_refund', 'fee_retro', 'stock_swap']],
+  'III-3': ['핵심운용인력 변경은 총회 결의, 결성 1년 내 대표 20%·핵심 10% 삭감, 이후 누적 1회 초과 시 삭감, 규약 범위 내 최대 삭감 가능', ['personnel', 'fee_cut']],
+  'III-4': ['2026년 공고문 예시: 고용창출·신주보통주(50%)·초기투자·지방투자 실적에 따른 추가성과보수', ['incentive']],
+  'IV-1': ['투자금지업종, 창업/벤처/혁신형 여부, 체납·법령위반 확인, 특수관계자 거래 제한', ['pre_check', 'related_party', 'overseas']],
+  'IV-2': ['투심위 구성·통보·결과보고, 출자자 관련 투자 이해상충 체크, 국외 창업기업 체크리스트, 복수계정·후행투자', ['tusim_notice', 'tusim_result', 'tusim_change', 'follow_on']],
+  'IV-3': ['(신설) 회수심의위원회: 미투자자산 외 모든 회수 심의, 회수검토보고서, 이해상충 이슈 시 수시보고', ['recovery']],
+  'IV-4': ['소셜임팩트·사회서비스 주목적 판단용 민간 자문단 심의회 운영 기준', ['social']],
+  'IV-5': ['투심 조건과 동일한 계약, 위반 시 투자잔액·투자실적 제외, 이면계약·연대책임 금지(벤처투자법 제52조), 30일 내 제출', ['contract_terms', 'contract_submit']],
+  'IV-6': ['특수관계인 자금거래 확인, 부실기업 즉시 수시보고, 복수계정 공동·후행투자 동일 조건 매각, 고용현황·SIMS', ['post_mgmt', 'sims', 'employment']],
+  'IV-7': ['집행 후 1년 내 회계법인 투자금 실사, 70% 미만 시 VICS 1411 수시보고·2년 내 재실사, 세부 집행내역 보관', ['fund_audit']],
+  'IV-8': ['외부 전문기관 반기 Valuation, VICS 1426~1428 입력·1413 업로드, 4월말·9월말 보고', ['valuation']],
+  'V-1': ['회계감사인 요건(CPA 20인·매출 30억), 체크리스트, 최대 감사보수, 2곳 이상 비교견적 권고', ['auditor']],
+  'V-2': ['D-Day 기준 해산·청산 일정, 청산기한 1년 원칙, 5년 미청산 시 회수계획 보고, 잔여자산 GP 인수 3요건', ['dissolution', 'residual', 'secondary']],
+  'V-3': ['지분 양수도 시 출자이행가능성 검토(신설), 권리·의무 승계, 모태지분 콜옵션', ['share_transfer', 'call_option']],
   'C-II': ['문화산업 범위, 주요출자자·상출집단 프로젝트 거래 제한', ['culture_related']],
-  'C-III': ['프로젝트 투자 정의, 제작사 기준 의무비율, 개봉 60일, 표준계약서, 투자 제한', ['culture_ratio']],
-  'C-IV': ['프로젝트 심사자료, VICS 입력, 별도계좌, 감사보고서', ['culture_post']],
+  'C-III': ['프로젝트 투자 정의(중소기업 지분 60%, 26.7.1 법 개정), 제작사 기준 의무비율, 개봉 60일, 표준계약서', ['culture_ratio']],
+  'C-IV': ['프로젝트 심사자료, VICS 입력, 별도계좌, 감사보고서, 미정산 사유 매년 보고(신설)', ['culture_post', 'project_unsettled']],
   'ESG': ['ESG 펀드 의무(거버넌스·네거티브 스크리닝·ESG 실사)와 권고 프로세스', ['esg']]
 };
+/* ============================== 2026.12 개정 ============================== */
+const REV_BY_ID = new Map(REVISIONS.map(r => [r.id, r]));
+const LV_NAME = { '기한': '기한·일정 변경', '신설': '의무 신설', '변경': '내용 변경', '삭제': '삭제', '정비': '문구·서식 정비' };
+const LV_ORD = { '기한': 0, '신설': 1, '변경': 2, '삭제': 3, '정비': 4 };
+const revMemo = id => { const r = REV_BY_ID.get(id); return r ? '26.12 개정: ' + r.title : ''; };
+const revTag = id => id && REV_BY_ID.has(id) ? ` <span class="tag rev" title="${esc(revMemo(id))}">개정</span>` : '';
+const revPages = r => [r.p, ...(r.pages || [])];
+const revsInSec = s => REVISIONS.filter(r => r.id !== 'r-toc' && revPages(r).some(p => p >= s.from && p <= s.to));
+const revsOnPage = p => REVISIONS.filter(r => revPages(r).includes(p));
+function revList(list, title){
+  list = (list || []).filter(Boolean); if (!list.length) return '';
+  return `<div class="revbox"><b>${esc(title)}</b><ul>${list.map(r => `<li><b>${esc(r.title)}</b> <span class="rv-lv lv-${r.lv}">${LV_NAME[r.lv]}</span><br><span class="bf">${esc(r.before)}</span> → <span class="af">${esc(r.after)}</span> ${pl(r.p)}</li>`).join('')}</ul></div>`;
+}
+function renderRev(){
+  const F0 = ['전체', '핵심', '기한', '신설', '변경', '삭제', '정비'];
+  const cnt = l => l === '전체' ? REVISIONS.length : l === '핵심' ? REVISIONS.filter(r => r.big).length : REVISIONS.filter(r => r.lv === l).length;
+  const todo = [
+    ['Valuation', '다음 반기부터 <b>외부 전문기관</b> 평가, VICS 1426~1428 입력·1413 업로드, 기한 <b>4월말(12월말 기준)·9월말(6월말 기준)</b>', 38],
+    ['회수', '회수(매각) 건마다 <b>회수심의위원회</b> + 투자금 회수검토보고서, 이해상충 이슈는 VICS 수시보고', 26],
+    ['관리보수', '공동투자 유치 수수료는 <b>전액</b> 관리보수 조정, <b>주식교환</b> 자산은 관리보수 제외(회수 시 소급 가능)', 10],
+    ['LLC', 'LLC 조합 준법모니터링 외부위탁 비용은 <b>GP 부담</b>', 7],
+    ['투심·계약', '투심위 결과보고에 <b>투자의무 증빙서류</b>, 계약서 제출에 <b>투자계약서 점검 체크리스트</b> 첨부', 4],
+    ['지분양수도', '미납입 조합 LP 지분 양수도 시 <b>출자금 납입 계획서</b>로 출자이행가능성 검토 후 KVIC 보고', 46],
+    ['청산', '청산기한 <b>1년</b>(기준규약, 개별 규약 확인), 해산총회 후 <b>5년</b> 미청산 시 회수계획 보고', 41],
+    ['문화', '프로젝트 <b>미정산 사유</b>를 집행 1년 후부터 매년 VICS 1411에 보고', 60]
+  ];
+  $('#v-rev').innerHTML = `<div class="card"><h2>2026.12 개정사항 한눈에 보기</h2>
+  <p class="desc">한국벤처투자 「벤처펀드 사후관리 가이드라인」 개정판(공지 ${esc(KB_META.revDate)})과 신구조문 대비표를 기준으로 2025.12판에서 달라진 내용을 정리했습니다. 쪽수(p.)는 개정판 기준이며, 누르면 원문 쪽이 열립니다.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><a class="btn pri" target="_blank" rel="noopener" href="${KB_META.pdf}">개정 가이드라인 PDF</a><a class="btn" target="_blank" rel="noopener" href="${KB_META.cmpPdf}">신구조문 대비표 PDF</a><a class="btn" target="_blank" rel="noopener" href="${KB_META.prevPdf}">이전판(2025.12) PDF</a><a class="btn" target="_blank" rel="noopener" href="${KB_META.notice}">KVIC 공지</a></div>
+  <div class="grid g4">${['기한', '신설', '변경', '삭제·정비'].map(l => `<div class="kpi"><div class="k">${l === '삭제·정비' ? '삭제 · 문구/서식 정비' : LV_NAME[l]}</div><div class="v">${l === '삭제·정비' ? cnt('삭제') + cnt('정비') : cnt(l)}건</div></div>`).join('')}</div>
+  <div class="revbox" style="margin-top:14px"><b>실무에서 바로 챙길 것</b><ul>${todo.map(t => `<li><b>${t[0]}</b> · ${t[1]} ${pl(t[2])}</li>`).join('')}</ul></div>
+  <div class="chips" id="rvF" style="margin-top:12px">${F0.map((l, i) => `<span class="chip ${i ? '' : 'on'}" data-l="${l}">${l === '전체' || l === '핵심' ? l : LV_NAME[l]} ${cnt(l)}</span>`).join('')}</div></div>
+  <div id="rvList"></div>`;
+  const draw = l => {
+    const list = REVISIONS.filter(r => l === '전체' || (l === '핵심' ? r.big : r.lv === l)).slice().sort((a, b) => (LV_ORD[a.lv] - LV_ORD[b.lv]) || ((b.big || 0) - (a.big || 0)) || (a.p - b.p));
+    $('#rvList').innerHTML = list.map(r => `<div class="rv-card ${r.big ? 'big' : ''}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="rv-lv lv-${r.lv}">${LV_NAME[r.lv]}</span>${r.big ? '<span class="tag rev">핵심</span>' : ''}<span class="muted">${esc(r.sec)}</span><span style="margin-left:auto">${revPages(r).map(p => pl(p)).join(' ')}</span></div><h3>${esc(r.title)}</h3><div class="rv-cols"><div class="b"><span class="k">개정 전 (2025.12)</span>${esc(r.before)}</div><div class="a"><span class="k">개정 후 (2026.12)</span>${esc(r.after)}</div></div>${r.intents.filter(id => INT_BY_ID.has(id)).length ? `<div class="chips" style="margin-top:8px">${r.intents.filter(id => INT_BY_ID.has(id)).slice(0, 3).map(id => `<span class="chip" data-ask="${esc(INT_BY_ID.get(id).q)}">${esc(INT_BY_ID.get(id).q)}</span>`).join('')}</div>` : ''}</div>`).join('');
+  };
+  draw('전체');
+  $('#rvF').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; $$('#rvF .chip').forEach(x => x.classList.toggle('on', x === c)); draw(c.dataset.l); });
+}
+
 function renderHome(){
-  const tags = ['전체', ...new Set(KEY_DEADLINES.map(k => k.tag))];
+  const tags = ['전체', '26.12 개정', ...new Set(KEY_DEADLINES.map(k => k.tag))];
   const stage = (t) => REPORT_BY_STAGE.filter(r => t === '전체' || r[0] === t);
   const kpis = [
     ['수시보고', '3영업일', '사유발생일부터 · 진행 중이어도 사전보고', 6],
-    ['DD 비용 한도', '약정액 1%', '상정+편입 100% · 미편입 50% · 미상정 X', 9],
-    ['인력변경 삭감 (결성 1년 내)', '20% / 10%', '대표펀드매니저 / 기타 핵심운용인력', 14],
-    ['투자금 실사', '1년 · 70%', '70% 미만 소진 시 수시보고 + 2년 내 재실사', 31],
-    ['최대 회계감사보수', '250만원', '납입액 100억 이하 · 초과 50억당 70만원', 35],
-    ['GP 잔여자산 추가배분', 'min(30%, 3억)', '인수 후 차익이 인수가 30%와 3억 중 작은 금액 초과', 41],
-    ['최소 운용인력', '2 · 3 · 4인', '300억 이하 · 800억 이하 · 800억 초과', 13],
-    ['청산기한', '90일 원칙', '연장은 조합원총회 특별결의', 37]
+    ['DD 비용 한도', '약정액 1%', '상정+편입 100% · 미편입 50% · 미상정 X', 10],
+    ['인력변경 삭감 (결성 1년 내)', '20% / 10%', '대표펀드매니저 / 기타 핵심운용인력', 16],
+    ['투자금 실사', '1년 · 70%', '70% 미만 소진 시 VICS 1411 수시보고 + 2년 내 재실사', 35, 'r-fa'],
+    ['최대 회계감사보수', '250만원', '납입액 100억 이하 · 초과 50억당 70만원 · 2곳 이상 비교견적 권고', 39, 'r-aud'],
+    ['GP 잔여자산 추가배분', 'min(30%, 3억)', '인수 후 차익이 인수가 30%와 3억 중 작은 금액 초과', 45],
+    ['최소 운용인력', '2 · 3 · 4인', '300억 이하 · 800억 이하 · 800억 초과', 15],
+    ['청산기한', '1년 원칙', '기존 90일 → 1년 · 연장은 총회 특별결의 · 개별 규약 확인', 41, 'r-liq'],
+    ['Valuation 보고', '4월말 · 9월말', '외부 전문기관 평가 · 기존 3월말·8월말', 38, 'r-val']
   ];
   $('#v-home').innerHTML = `
   <div class="card"><div class="hero"><div><h2>모태 자조합 사후관리, 기한과 보고의무 중심으로 한눈에</h2><p>${esc(KB_META.title)} (${esc(KB_META.version)}) 기준 · 모든 항목에 원문 쪽수(p.) 링크</p></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="#bot">봇에게 질문하기</a><a class="btn" href="#calc">기한 계산</a><a class="btn" href="#cal">연간 캘린더</a></div></div>
+  <div class="revbox" style="margin-top:14px"><b>2026.12 개정 반영</b> (KVIC 공지 ${esc(KB_META.revDate)}) · 개정 ${REVISIONS.length}건 중 핵심 ${REVISIONS.filter(r => r.big).length}건: ${REVISIONS.filter(r => r.big).map(r => `<b>${esc(r.title)}</b>`).join(' · ')}. 노란색 표시는 이번 개정으로 바뀐 부분입니다. <a href="#rev">개정사항 전체 보기 →</a></div>
   <div class="callout" style="margin-top:14px"><div>⚖️</div><div><b>적용 우선순위: 법령 → 규약 → 가이드라인</b> ${pl(3)}. 가이드라인은 구속력 있는 법규는 아니지만 업무 처리 시 참조가 권고됩니다. 보고는 원칙적으로 <b>VICS 전자보고</b>, 특이사항은 <b>3영업일 이내 수시보고</b> ${pl(6)}.</div></div></div>
 
   <div class="card"><h2>꼭 지켜야 할 기한</h2><p class="desc">카드의 쪽수를 누르면 원문이 열립니다.</p>
@@ -595,41 +683,44 @@ function renderHome(){
     ['+15영업일', '실물인도', '수탁은행 · 해외 1개월', 1],
     ['계약 +30일', '계약서 제출', 'VICS 1408 · 원본 스캔', 1],
     ['다음달 7일', '기여율·월보고', 'VICS 1329 · 재산현황 대사', 1],
-    ['+1년', '투자금 실사', '70% 미만 → 2년 내 재실사', 1]
-  ].map(s => `<div class="st ${s[3] ? 'k' : ''}"><div class="dot"></div><div class="d">${s[0]}</div><div class="n">${s[1]}</div><div class="s">${s[2]}</div></div>`).join('')}</div></div>
+    ['+1년', '투자금 실사', '70% 미만 → VICS 1411 · 2년 내 재실사', 1],
+    ['회수 시', '회수심의위원회', '회수검토보고서 · 이슈 시 수시보고', 1, 1]
+  ].map(s => `<div class="st ${s[3] ? 'k' : ''} ${s[4] ? 'rev' : ''}"><div class="dot"></div><div class="d">${s[0]}</div><div class="n">${s[1]}</div><div class="s">${s[2]}</div></div>`).join('')}</div></div>
 
   <div class="card"><h2>펀드 라이프사이클</h2><p class="desc">결성부터 청산까지 주요 마일스톤</p>
   <div class="tl">${[
     ['결성', '조합 성립', '최소 운용인력 요건 유지', 0],
     ['+1년', '고율 삭감 구간 종료', '문화·개투 중간점검', 1],
     ['+2년', 'KVIC 중간점검', '특별조합원 참여 시', 1],
+    ['투자기간 종료', '투자기간 종료점검', 'KVIC 특별조합원 참여 시', 1, 1],
     ['투자기간 -6개월', '의무비율 달성계획', '미달 조합', 1],
     ['투자기간 +1개월', '의무투자 집행여부', '미달 조합', 1],
     ['만기 -12개월', '구주유통망 자율등록', 'VICS 1325', 0],
     ['D-180', '구주유통망 의무등록', '~D+90', 1],
     ['D-30', '해산실사', '해산계획 협의 완료', 1],
     ['D+30', '해산 회계감사·해산총회', '만기~해산총회 자산처분 금지', 1],
-    ['D+90', '청산기한 원칙', '청산총회 · 고유번호증 말소', 1]
-  ].map(s => `<div class="st ${s[3] ? 'k' : ''}"><div class="dot"></div><div class="d">${s[0]}</div><div class="n">${s[1]}</div><div class="s">${s[2]}</div></div>`).join('')}</div></div>
+    ['D+1년', '청산기한 원칙', '기존 90일 → 1년 · 청산총회 · 고유번호증 말소', 1, 1],
+    ['해산총회+5년', '미청산 시 회수계획 보고', '임시총회 보고안건', 1, 1]
+  ].map(s => `<div class="st ${s[3] ? 'k' : ''} ${s[4] ? 'rev' : ''}"><div class="dot"></div><div class="d">${s[0]}</div><div class="n">${s[1]}</div><div class="s">${s[2]}</div></div>`).join('')}</div></div>
 
-  <div class="card"><h2>보고 의무 매트릭스</h2><p class="desc">p.4~7 보고표 정리</p>
+  <div class="card"><h2>보고 의무 매트릭스</h2><p class="desc">p.4~7 보고표 정리 · <span class="tag rev">개정</span> 표시 행은 2026.12 개정으로 바뀐 항목</p>
   <div class="chips" id="rpTabs" style="margin-bottom:10px">${['투자 진행별', '정기보고', '수시보고 항목', 'VICS 메뉴'].map((t, i) => `<span class="chip ${i ? '' : 'on'}" data-r="${i}">${t}</span>`).join('')}</div>
   <div id="rpBody"></div></div>
 
-  <div class="card"><h2>숫자로 보는 핵심 기준</h2><div class="grid g4" style="margin-top:8px">${kpis.map(k => `<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]} ${pl(k[3])}</div></div>`).join('')}</div></div>
+  <div class="card"><h2>숫자로 보는 핵심 기준</h2><div class="grid g4" style="margin-top:8px">${kpis.map(k => `<div class="kpi ${k[4] ? 'rev' : ''}" ${k[4] ? `title="2026.12 개정: ${esc(REV_BY_ID.get(k[4]).title)}"` : ''}><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]} ${pl(k[3])}</div></div>`).join('')}</div></div>
 
   <div class="card"><h2>챕터별 요약</h2><p class="desc">각 장의 핵심과 바로 물어볼 수 있는 질문</p>
-  ${SECTIONS.filter(s => SEC_SUM[s.id]).map(s => `<details class="acc"><summary><span>${esc(s.title)} <span class="tag">${s.part}</span></span><span class="muted pg" style="font-weight:500">p.${s.from}${s.to > s.from ? '~' + s.to : ''}</span></summary><div class="bd"><p style="margin:0 0 6px">${esc(SEC_SUM[s.id][0])} ${pl(s.from)}</p><div class="chips">${SEC_SUM[s.id][1].map(id => `<span class="chip" data-ask="${esc(INT_BY_ID.get(id).q)}">${esc(INT_BY_ID.get(id).q)}</span>`).join('')}</div></div></details>`).join('')}
+  ${SECTIONS.filter(s => SEC_SUM[s.id]).map(s => `<details class="acc"><summary><span>${esc(s.title)} <span class="tag">${s.part}</span>${revsInSec(s).length ? ` <span class="tag rev">개정 ${revsInSec(s).length}</span>` : ''}</span><span class="muted pg" style="font-weight:500">p.${s.from}${s.to > s.from ? '~' + s.to : ''}</span></summary><div class="bd"><p style="margin:0 0 6px">${esc(SEC_SUM[s.id][0])} ${pl(s.from)}</p>${revList(revsInSec(s), '이 장의 2026.12 개정사항')}<div class="chips">${SEC_SUM[s.id][1].map(id => `<span class="chip" data-ask="${esc(INT_BY_ID.get(id).q)}">${esc(INT_BY_ID.get(id).q)}</span>`).join('')}</div></div></details>`).join('')}
   </div>`;
-  const drawDl = t => { $('#dlGrid').innerHTML = KEY_DEADLINES.filter(k => t === '전체' || k.tag === t).map(k => `<div class="dl-card"><div class="t">${esc(k.tag)}</div><div class="l">${esc(k.label)}</div><div class="w">${esc(k.when)}</div><div class="v"><span>${esc(k.vics)}</span>${pl(k.p)}</div></div>`).join(''); };
+  const drawDl = t => { $('#dlGrid').innerHTML = KEY_DEADLINES.filter(k => t === '전체' || (t === '26.12 개정' ? k.chg : k.tag === t)).map(k => `<div class="dl-card ${k.chg ? 'rev' : ''}"><div class="t">${esc(k.tag)}${k.chg ? ' <span class="tag rev">개정</span>' : ''}</div><div class="l">${esc(k.label)}</div><div class="w">${esc(k.when)}</div>${k.chg ? `<div class="memo">${esc(revMemo(k.chg))}</div>` : ''}<div class="v"><span>${esc(k.vics)}</span>${pl(k.p)}</div></div>`).join(''); };
   drawDl('전체');
   $('#dlTags').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; $$('#dlTags .chip').forEach(x => x.classList.toggle('on', x === c)); drawDl(c.dataset.t); });
   const drawRp = i => {
     let h = '';
-    if (i == 0) h = `<div class="tbl-wrap"><table class="t"><thead><tr><th>구분</th><th>보고 항목</th><th>기한</th><th>보고 내용</th><th>첨부</th><th>비고</th><th></th></tr></thead><tbody>${REPORT_BY_STAGE.map(r => `<tr><td class="nw"><span class="tag pri">${r[0]}</span></td><td><b>${esc(r[1])}</b></td><td class="when">${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${pl(r[6])}</td></tr>`).join('')}</tbody></table></div>`;
-    if (i == 1) h = `<div class="tbl-wrap"><table class="t"><thead><tr><th>주기</th><th>보고 항목</th><th>기한</th><th>보고 내용</th><th>첨부</th><th>비고</th><th></th></tr></thead><tbody>${REPORT_PERIODIC.map(r => `<tr><td class="nw"><span class="tag acc">${r[0]}</span></td><td><b>${esc(r[1])}</b></td><td class="when">${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${pl(r[6])}</td></tr>`).join('')}</tbody></table></div><p class="muted" style="margin:8px 0 0">* 특이사항은 수시보고 활용, 즉각 보고(사유 발생일부터 3영업일 이내) · 멘토기업 매칭 분야는 반기 영업보고 시 멘토기업 역할·실적 기재 ${pl(6)}</p>`;
-    if (i == 2) h = `<div class="callout info" style="margin-bottom:10px"><div>⏱</div><div><b>VICS 1403 · 사유 발생일부터 3영업일 이내</b> · 관련 절차가 진행 중이더라도 사전 보고 ${pl(6)}</div></div><div class="tbl-wrap"><table class="t"><thead><tr><th>대항목</th><th>중항목</th><th>수시보고 사유</th></tr></thead><tbody>${ADHOC_ITEMS.map(r => `<tr><td class="nw"><span class="tag warn">${r[0]}</span></td><td class="nw"><b>${r[1]}</b></td><td><ul style="margin:0;padding-left:16px">${r[2].map(i => `<li>${esc(i)}</li>`).join('')}</ul></td></tr>`).join('')}</tbody></table></div><p class="muted" style="margin:8px 0 0">이해상충 예: 후행투자 시 선행 투자자·투자조합의 조합원 중 운용사 임직원이 있는 경우, GP가 결성한 조합·회사의 출자자 및 특수관계인과 거래하는 경우 등 ${pl(6)}</p>`;
-    if (i == 3) h = `<div class="tbl-wrap"><table class="t"><thead><tr><th>메뉴</th><th>용도</th><th></th></tr></thead><tbody>${VICS_MENUS.map(v => `<tr><td><b>VICS ${v[0]}</b></td><td>${esc(v[1])}</td><td>${pl(v[2])}</td></tr>`).join('')}</tbody></table></div>`;
+    if (i == 0) h = `<div class="tbl-wrap"><table class="t"><thead><tr><th>구분</th><th>보고 항목</th><th>기한</th><th>보고 내용</th><th>첨부</th><th>비고</th><th></th></tr></thead><tbody>${REPORT_BY_STAGE.map(r => `<tr class="${r[7] ? 'rev' : ''}"><td class="nw"><span class="tag pri">${r[0]}</span></td><td><b>${esc(r[1])}</b>${revTag(r[7])}</td><td class="when">${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${pl(r[6])}</td></tr>`).join('')}</tbody></table></div>`;
+    if (i == 1) h = `<div class="tbl-wrap"><table class="t"><thead><tr><th>주기</th><th>보고 항목</th><th>기한</th><th>보고 내용</th><th>첨부</th><th>비고</th><th></th></tr></thead><tbody>${REPORT_PERIODIC.map(r => `<tr class="${r[7] ? 'rev' : ''}"><td class="nw"><span class="tag acc">${r[0]}</span></td><td><b>${esc(r[1])}</b>${revTag(r[7])}</td><td class="when">${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${pl(r[6])}</td></tr>`).join('')}</tbody></table></div><p class="muted" style="margin:8px 0 0">* 특이사항은 수시보고 활용, 즉각 보고(사유 발생일부터 3영업일 이내) · 멘토기업 매칭 분야는 반기 영업보고 시 멘토기업 역할·실적 기재 ${pl(6)}</p>`;
+    if (i == 2) h = `<div class="callout info" style="margin-bottom:10px"><div>⏱</div><div><b>VICS 1403 · 사유 발생일부터 3영업일 이내</b> · 관련 절차가 진행 중이더라도 사전 보고 ${pl(6)}</div></div><div class="tbl-wrap"><table class="t"><thead><tr><th>대항목</th><th>중항목</th><th>수시보고 사유</th></tr></thead><tbody>${ADHOC_ITEMS.map(r => `<tr><td class="nw"><span class="tag warn">${r[0]}</span></td><td class="nw"><b>${r[1]}</b></td><td><ul style="margin:0;padding-left:16px">${r[2].map(i => Array.isArray(i) ? `<li class="rev">${esc(i[0])}${revTag(i[1])}</li>` : `<li>${esc(i)}</li>`).join('')}</ul></td></tr>`).join('')}</tbody></table></div><p class="muted" style="margin:8px 0 0">이해상충 예: 후행투자 시 선행 투자자·투자조합의 조합원 중 운용사 임직원이 있는 경우, GP가 결성한 조합·회사의 출자자 및 특수관계인과 거래하는 경우 등 ${pl(6)}</p>`;
+    if (i == 3) h = `<div class="tbl-wrap"><table class="t"><thead><tr><th>메뉴</th><th>용도</th><th></th></tr></thead><tbody>${VICS_MENUS.map(v => `<tr class="${v[3] ? 'rev' : ''}"><td><b>VICS ${v[0]}</b></td><td>${esc(v[1])}${revTag(v[3])}</td><td>${pl(v[2])}</td></tr>`).join('')}</tbody></table></div>`;
     $('#rpBody').innerHTML = h;
   };
   drawRp(0);
@@ -663,9 +754,9 @@ function yearEvents(y){
   ev.push({ d: new Date(y, 0, 7), t: `고용현황 · ${y - 1}년 하반기 (VICS 1316)`, desc: '반기 말일 + 7일, 4대보험 가입자 명부', p: 6, c: '반기' });
   ev.push({ d: new Date(y, 6, 7), t: `고용현황 · ${y}년 상반기 (VICS 1316)`, desc: '반기 말일 + 7일, 4대보험 가입자 명부', p: 6, c: '반기' });
   ev.push({ d: new Date(y, 2, 31), t: `4Q 온기 투자보고 · ${y - 1}년 결산`, desc: '결산종료일 + 3개월, 영업보고서·감사보고서·출자/배분계획', p: 6, c: '반기' });
-  ev.push({ d: new Date(y, 2, 31), t: `자펀드 Valuation · ${y - 1}.12월말 기준 (VICS 1404)`, desc: '3월말까지 보고', p: 34, c: '반기' });
+  ev.push({ d: new Date(y, 3, 30), t: `[26.12 개정] 자펀드 Valuation · ${y - 1}.12월말 기준 (VICS 1426~1428·1413)`, desc: '4월말까지 보고 · 외부 전문기관 평가 (기존 3월말) · 세부 일정 변동 가능', p: 38, c: '반기' });
   ev.push({ d: new Date(y, 7, 31), t: `2Q 반기 투자보고 · ${y}년 상반기`, desc: '반기종료일 + 2개월, 영업보고서·재무제표', p: 6, c: '반기' });
-  ev.push({ d: new Date(y, 7, 31), t: `자펀드 Valuation · ${y}.6월말 기준 (VICS 1404)`, desc: '8월말까지 보고', p: 34, c: '반기' });
+  ev.push({ d: new Date(y, 8, 30), t: `[26.12 개정] 자펀드 Valuation · ${y}.6월말 기준 (VICS 1426~1428·1413)`, desc: '9월말까지 보고 · 외부 전문기관 평가 (기존 8월말) · 세부 일정 변동 가능', p: 38, c: '반기' });
   return ev.sort((a, b) => a.d - b.d);
 }
 function initCal(){
@@ -689,7 +780,7 @@ function downloadIcs(items, name){
 /* ============================== CHECKLIST ============================== */
 function renderCheck(){
   const st = LS.get('checks', {});
-  $('#v-check').innerHTML = `<div class="card"><h2>업무 체크리스트</h2><p class="desc">체크 상태는 이 브라우저에 저장됩니다. 건별로 쓰려면 완료 후 초기화하세요.</p></div><div class="grid g2">${CHECKLISTS.map(cl => { const s = st[cl.id] || []; const done = cl.items.filter((_, i) => s[i]).length; return `<div class="card cl" data-cl="${cl.id}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${esc(cl.title)}</h2><button class="btn sm" data-reset="${cl.id}">초기화</button></div><div class="muted">${done} / ${cl.items.length} 완료</div><div class="prog"><i style="width:${done / cl.items.length * 100}%"></i></div><ul>${cl.items.map((it, i) => `<li class="${s[i] ? 'done' : ''}"><input type="checkbox" data-i="${i}" ${s[i] ? 'checked' : ''}><span class="tx">${esc(it[0])}</span> <span style="margin-left:auto">${pl(it[1])}</span></li>`).join('')}</ul></div>`; }).join('')}</div>`;
+  $('#v-check').innerHTML = `<div class="card"><h2>업무 체크리스트</h2><p class="desc">체크 상태는 이 브라우저에 저장됩니다. 건별로 쓰려면 완료 후 초기화하세요. <span class="tag rev">개정</span> 표시는 2026.12 개정으로 추가·변경된 항목입니다.</p></div><div class="grid g2">${CHECKLISTS.map(cl => { const s = st[cl.id] || []; const done = cl.items.filter((_, i) => s[i]).length; return `<div class="card cl" data-cl="${cl.id}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${esc(cl.title)}${cl.rev ? ' <span class="tag rev">26.12 신설</span>' : ''}</h2><button class="btn sm" data-reset="${cl.id}">초기화</button></div><div class="muted">${done} / ${cl.items.length} 완료</div><div class="prog"><i style="width:${done / cl.items.length * 100}%"></i></div><ul>${cl.items.map((it, i) => `<li class="${s[i] ? 'done' : ''} ${it[2] ? 'rev' : ''}"><input type="checkbox" data-i="${i}" ${s[i] ? 'checked' : ''}><span class="tx">${esc(it[0])}${revTag(it[2])}</span> <span style="margin-left:auto">${pl(it[1])}</span></li>`).join('')}</ul></div>`; }).join('')}</div>`;
 }
 document.addEventListener('change', e => { const cb = e.target.closest('.cl input[type=checkbox]'); if (!cb) return; const id = cb.closest('[data-cl]').dataset.cl, st = LS.get('checks', {}); st[id] = st[id] || []; st[id][+cb.dataset.i] = cb.checked; LS.set('checks', st); renderCheck(); });
 
@@ -701,7 +792,7 @@ function renderToc(filter){
     const hits = PAGES.filter(p => norm(p.text).includes(f));
     $('#toc').innerHTML = `<div class="pt">검색 결과 ${hits.length}쪽</div>` + hits.map(p => { const i = p.text.replace(/\s+/g, ' '); const r = hlRegex([filter]); let snip = ''; const m = r && i.match(new RegExp('.{0,24}' + r.source + '.{0,30}', 'i')); if (m) snip = highlight(m[0], [filter]); return `<a data-doc="${p.p}"><b>p.${p.p}</b> <span class="muted">${esc(secOf(p.p).split(' / ')[0])}</span><div style="font-size:12px">${snip}</div></a>`; }).join('');
   } else {
-    let last = ''; $('#toc').innerHTML = SECTIONS.map(s => { const h = s.part !== last ? `<div class="pt">${s.part}</div>` : ''; last = s.part; return h + `<a data-doc="${s.from}" class="${DOC_P >= s.from && DOC_P <= s.to ? 'on' : ''}">${esc(s.title)} <span class="muted">p.${s.from}</span></a>`; }).join('');
+    let last = ''; $('#toc').innerHTML = SECTIONS.map(s => { const h = s.part !== last ? `<div class="pt">${s.part}</div>` : ''; last = s.part; return h + `<a data-doc="${s.from}" class="${DOC_P >= s.from && DOC_P <= s.to ? 'on' : ''}">${esc(s.title)} <span class="muted">p.${s.from}</span>${revsInSec(s).length ? `<span class="rvn">개정 ${revsInSec(s).length}</span>` : ''}</a>`; }).join('');
   }
 }
 const imgSrc = p => `pages/p${String(p).padStart(2, '0')}.webp`;
@@ -721,12 +812,12 @@ function reflow(text, words){
 }
 function showDoc(p){
   DOC_P = p; const pg = pageByP.get(p); if (!pg) return; const f = $('#docSearch').value;
-  $('#docBody').innerHTML = `<div class="pghead"><div><b>p.${p}</b> <span class="muted">${esc(secOf(p))}</span></div><div style="display:flex;gap:6px"><button class="btn sm" data-doc="${p - 1}" ${pageByP.has(p - 1) ? '' : 'disabled'}>◀ 이전</button><button class="btn sm" data-doc="${p + 1}" ${pageByP.has(p + 1) ? '' : 'disabled'}>다음 ▶</button><a class="btn sm" target="_blank" rel="noopener" href="${KB_META.pdf}#page=${p + KB_META.pdfOffset}">PDF 원본</a></div></div>${pageImg(p)}<details class="txt" ${f && norm(f).length >= 2 ? 'open' : ''}><summary>텍스트로 보기 (복사·검색어 강조)</summary>${reflow(pg.text, f && norm(f).length >= 2 ? [f] : null)}</details>`;
+  $('#docBody').innerHTML = `<div class="pghead"><div><b>p.${p}</b> <span class="muted">${esc(secOf(p))}</span></div><div style="display:flex;gap:6px"><button class="btn sm" data-doc="${p - 1}" ${pageByP.has(p - 1) ? '' : 'disabled'}>◀ 이전</button><button class="btn sm" data-doc="${p + 1}" ${pageByP.has(p + 1) ? '' : 'disabled'}>다음 ▶</button><a class="btn sm" target="_blank" rel="noopener" href="${KB_META.pdf}#page=${p + KB_META.pdfOffset}">PDF 원본</a></div></div>${revList(revsOnPage(p), `p.${p}의 2026.12 개정사항`)}${pageImg(p)}<details class="txt" ${f && norm(f).length >= 2 ? 'open' : ''}><summary>텍스트로 보기 (복사·검색어 강조)</summary>${reflow(pg.text, f && norm(f).length >= 2 ? [f] : null)}</details>`;
   if (!(f && norm(f).length >= 2)) renderToc('');
 }
 function openDrawer(p){
   const pg = pageByP.get(p); if (!pg) return; $('#drawer').dataset.p = p;
-  $('#dwTitle').textContent = `가이드라인 p.${p}`; $('#dwSec').textContent = secOf(p); $('#dwBody').innerHTML = reflow(pg.text); $('#dwImg').innerHTML = pageImg(p); $('#drawer .pb').scrollTop = 0;
+  $('#dwTitle').textContent = `가이드라인 p.${p}`; $('#dwSec').textContent = secOf(p); $('#dwBody').innerHTML = reflow(pg.text); $('#dwImg').innerHTML = revList(revsOnPage(p), `p.${p}의 2026.12 개정사항`) + pageImg(p); $('#drawer .pb').scrollTop = 0;
   $('#dwPdf').href = `${KB_META.pdf}#page=${p + KB_META.pdfOffset}`; $('#drawer').classList.add('on');
 }
 
@@ -739,13 +830,13 @@ function initSettings(){
   $('#sHol').value = [...HOLI].sort().join('\n');
   $('#sHolSave').onclick = () => { const l = $('#sHol').value.split(/\s+/).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s)); LS.set('holidays', l); HOLI = new Set(l); toast(`공휴일 ${l.length}일 저장`); };
   $('#sHolReset').onclick = () => { LS.del('holidays'); HOLI = new Set(DEFAULT_HOLIDAYS); $('#sHol').value = DEFAULT_HOLIDAYS.join('\n'); toast('기본값으로 복원'); };
-  $('#contacts').innerHTML = KB_META.contacts.map(c => `${esc(c.name)}(${esc(c.part)}) ☏ ${esc(c.tel)}`).join(', ');
+  $('#contacts').innerHTML = KB_META.contacts.map(c => `${esc(c.name)}(${esc(c.part)})${c.tel ? ' ☏ ' + esc(c.tel) : ''}`).join(', ');
 }
 
 /* ============================== routing & events ============================== */
 function route(){
   const v = (location.hash || '#home').slice(1).split('?')[0] || 'home';
-  const id = ['home', 'bot', 'calc', 'cal', 'check', 'doc', 'settings'].includes(v) ? v : 'home';
+  const id = ['home', 'rev', 'bot', 'calc', 'cal', 'check', 'doc', 'settings'].includes(v) ? v : 'home';
   $$('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + id));
   $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === id));
   if (id === 'doc') showDoc(DOC_P);
@@ -775,8 +866,8 @@ window.addEventListener('hashchange', route);
 /* ============================== init ============================== */
 $('#verline').textContent = `${KB_META.title} · ${KB_META.version}`;
 $('#pdfLink').href = KB_META.pdf;
-$('#sampleQs').innerHTML = ['투심위 결과보고는 언제까지?', '자금집행이 3월 4일이면 해야 할 보고는?', '월보고 기한과 수탁은행 대사', '수시보고 대상 알려줘', '후행투자도 총회가 필요해?', '일반펀드매니저 변경도 총회 필요해?', '투자금 실사 70% 미소진이면?', '회계감사인 요건과 감사보수 한도', '잔여자산 GP 인수 요건', '구주유통망 등록 의무 시기'].map(s => `<button class="q" data-ask="${esc(s)}">${esc(s)}</button>`).join('');
-renderHome(); initCalc(); runCalc(); initCal(); renderCheck(); initSettings(); renderToc(''); welcome(); route();
+$('#sampleQs').innerHTML = ['2026.12 개정에서 바뀐 점', '회수심의위원회는 언제 열어?', 'Valuation 기한이 언제야?', '투심위 결과보고는 언제까지?', '자금집행이 3월 4일이면 해야 할 보고는?', '월보고 기한과 수탁은행 대사', '수시보고 대상 알려줘', '후행투자도 총회가 필요해?', '일반펀드매니저 변경도 총회 필요해?', '투자금 실사 70% 미소진이면?', '회계감사인 요건과 감사보수 한도', '잔여자산 GP 인수 요건', '구주유통망 등록 의무 시기'].map(s => `<button class="q" data-ask="${esc(s)}">${esc(s)}</button>`).join('');
+renderHome(); renderRev(); initCalc(); runCalc(); initCal(); renderCheck(); initSettings(); renderToc(''); welcome(); route();
 window.__MFG = { answerLocal, scoreIntents, SCN, addBiz, parseYmd, fmt, bm25, bigrams, expand };
 })();
 </script>
